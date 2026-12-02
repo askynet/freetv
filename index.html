@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0612">
+  <meta name="description" content="freeTV — thousands of free live TV channels from around the world.">
+  <title>freeTV</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
+  <script src="ads-config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="splash">
+    <img src="icon.svg" alt="">
+    <div class="splash-word"><span class="free">free</span><span class="tv">TV</span></div>
+    <div id="splashMsg">Tuning in thousands of channels…</div>
+    <div class="splash-bar"><i></i></div>
+  </div>
+
+  <div id="app">
+    <main id="main">
+      <header id="topbar">
+        <button id="brand" class="brand" title="Back to start"><img src="icon.svg" alt=""><span><span class="free">free</span><span class="tv">TV</span></span></button>
+        <div class="filters">
+          <div class="search-wrap">
+            <span class="search-ico">🔍</span>
+            <input id="search" type="search" placeholder="Search 12,000+ channels…" autocomplete="off" spellcheck="false">
+          </div>
+          <button id="ddGenre" class="dd-btn" data-kind="category" aria-haspopup="listbox"><span class="dd-ico">🎭</span><span class="dd-lbl">All genres</span><span class="caret">▾</span></button>
+          <button id="ddCountry" class="dd-btn" data-kind="country" aria-haspopup="listbox"><span class="dd-ico">🌍</span><span class="dd-lbl">All countries</span><span class="caret">▾</span></button>
+          <span id="count"></span>
+        </div>
+      </header>
+      <div id="ddPanel" class="dd-panel" role="listbox" hidden>
+        <input id="ddFilter" type="search" placeholder="Type to filter…" autocomplete="off" spellcheck="false">
+        <div id="ddList" class="dd-list"></div>
+      </div>
+      <div id="scroller">
+        <section id="hero" hidden>
+          <div class="hero-text">
+            <div class="hero-kicker"><span class="dot"></span> LIVE NOW</div>
+            <h1>The world's TV.<br><span class="grad">Free. Instantly.</span></h1>
+            <p id="heroStats">Thousands of live channels from around the globe — no sign-up, no subscription.</p>
+            <div class="hero-actions">
+              <button id="btnSurprise" class="btn primary">🎲 Surprise me</button>
+              <button id="btnResume" class="btn ghost" hidden>▶ Continue watching</button>
+            </div>
+          </div>
+          <div class="quick">
+            <div class="quick-title">Jump into</div>
+            <div id="quickPicks" class="quick-grid"></div>
+          </div>
+        </section>
+        <div id="homeRows"></div>
+        <h2 id="gridTitle" class="grid-title"></h2>
+        <div id="status" class="status" hidden></div>
+        <section id="grid" aria-live="polite"></section>
+      </div>
+      <footer id="hints">
+        <span><kbd>◀ ▶ ▲ ▼</kbd> Navigate</span>
+        <span><kbd>OK</kbd> Watch</span>
+        <span><kbd>Back</kbd> Clear filters</span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="player" hidden>
+    <video id="video" playsinline autoplay></video>
+    <div id="adContainer"></div>
+    <div id="adBanner" class="ad-banner" hidden></div>
+    <div id="spinner" class="spinner" hidden></div>
+    <div id="toast" class="toast" hidden></div>
+    <div id="osd" class="osd">
+      <div class="osd-top"><span class="live-badge"><span class="dot"></span> LIVE</span></div>
+      <div class="osd-bar">
+        <div class="osd-logo"><img id="osdLogo" alt=""></div>
+        <div class="osd-text">
+          <div id="osdName" class="osd-name"></div>
+          <div id="osdMeta" class="osd-meta"></div>
+        </div>
+        <div class="osd-actions">
+          <button id="btnPrev" class="osd-btn" title="Previous channel">▲</button>
+          <button id="btnNext" class="osd-btn" title="Next channel">▼</button>
+          <button id="btnSource" class="osd-btn" title="Try another source">⇄ Source</button>
+          <button id="btnQuality" class="osd-btn" title="Streaming quality">⚙ Saver</button>
+          <button id="btnFav" class="osd-btn" title="Favorite">☆</button>
+          <button id="btnFull" class="osd-btn" title="Fullscreen">⛶</button>
+          <button id="btnClose" class="osd-btn" title="Back">✕</button>
+        </div>
+      </div>
+    </div>
+    <div id="playerError" class="player-error" hidden></div>
+  </div>
+</body>
+</html>
