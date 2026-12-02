@@ -569,8 +569,6 @@
     $$(`.card[data-id="${CSS.escape(cur.id)}"]`).forEach(c => { $('.fav', c)?.remove(); if (on) c.append(el('span', 'fav', '★')); });
   }
 
-  $('#btnPrev').onclick = () => { playAt(curIdx - 1); showOsd(); };
-  $('#btnNext').onclick = () => { playAt(curIdx + 1); showOsd(); };
   $('#btnSource').onclick = () => { playSource((srcIdx + 1) % cur.streams.length); showOsd(); };
   $('#btnFav').onclick = () => { toggleFav(); showOsd(); };
   $('#btnQuality').onclick = () => { setQuality(QUALITY[(QUALITY.indexOf(quality) + 1) % QUALITY.length]); showOsd(); };
